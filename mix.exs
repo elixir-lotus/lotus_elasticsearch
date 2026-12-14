@@ -2,7 +2,7 @@ defmodule Lotus.Elasticsearch.MixProject do
   use Mix.Project
 
   @source_url "https://github.com/elixir-lotus/lotus_elasticsearch"
-  @version "0.2.0"
+  @version "0.3.0"
 
   def project do
     [
@@ -36,7 +36,7 @@ defmodule Lotus.Elasticsearch.MixProject do
 
   defp deps do
     [
-      {:lotus, github: "elixir-lotus/lotus", branch: "main", override: true},
+      {:lotus, "~> 2.0"},
       {:req, "~> 0.5"},
       {:finch, "~> 0.20"},
       {:ecto_sqlite3, "~> 0.21", only: :test},

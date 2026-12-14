@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+The adapter runs on Lotus 2.0: it connects a cluster from a form, stops a
+running search, lists nested fields by their path and gives the editor the
+shape of a search request. Requires Lotus `~> 2.0`.
+
 ### Breaking Changes
 
 - **Requires Lotus v2.** Lotus v2 split the adapter behaviour into a core
@@ -14,8 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   adapter declares it. The adapter now declares
   `Lotus.Source.Adapter.Introspection`, `Preflight`, `Binding`, `Shaping`,
   `Editor`, `Connection` and `Cancel`, so it no longer compiles against
-  Lotus 1.x. Until Lotus 2.0 is on Hex it depends on Lotus `main` from
-  GitHub, as Lotus Web does. Use `0.2` with Lotus `~> 1.3`.
+  Lotus 1.x. Stay on 0.2 for Lotus `~> 1.3`.
 
 ### Added
 
@@ -44,8 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **A form that connects an Elasticsearch or OpenSearch source from the
   app.** With Lotus v2, `Lotus.Source.Connections.kinds/0` lists
-  `"elasticsearch"` with a URL, user and password, so a host or Lotus Pro can
-  let people connect a cluster without a client module in the config. A
+  `"elasticsearch"` with a URL, user and password, so a host can let people
+  connect a cluster without a client module in the config. A
   failed health check now reads as the cluster's error
   (`Elasticsearch Error (401): …`) rather than the raw response. Lotus v1
   ignores the form.

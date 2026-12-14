@@ -157,7 +157,7 @@ Being explicit about the SQL-shaped things that are absent:
 - **No static visibility analysis.** See below.
 - **No transactions.** `transaction/3` runs the function and returns its value; there is nothing to roll back.
 - **No teardown on removal.** `disconnect/1` is a no-op. A removed source keeps its idle connections until Finch closes them.
-- **Aggregation results do not currently reach the result table.** The adapter has a path that turns bucket aggregations into rows (one row per bucket) and metric aggregations into a single row, but a real `_search` response carries `hits.total` even when `"size": 0`, and the hits branch claims the response first. Treat aggregations as unsupported in 0.1.0.
+- **Aggregation results do not currently reach the result table.** The adapter has a path that turns bucket aggregations into rows (one row per bucket) and metric aggregations into a single row, but a real `_search` response carries `hits.total` even when `"size": 0`, and the hits branch claims the response first. Treat aggregations as unsupported for now.
 
 ## Visibility
 
