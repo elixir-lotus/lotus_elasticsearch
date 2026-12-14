@@ -19,9 +19,9 @@ def deps do
 end
 ```
 
-The adapter follows Lotus v2. Until Lotus 2.0 is on Hex, `main` of this
-repository depends on Lotus `main` from GitHub, as Lotus Web does; use
-`0.2` with Lotus `~> 1.3`.
+The adapter follows Lotus v2. With [Lotus Web](https://github.com/elixir-lotus/lotus_web)
+2.0, the query editor completes a search request at every level, and the
+Stop button cancels a running search. Use `0.2` with Lotus `~> 1.3`.
 
 Requires Elixir 1.18 or later. CI runs the suite on Elixir 1.18, 1.19 and 1.20 against OpenSearch 2.18.
 
@@ -157,7 +157,7 @@ Being explicit about the SQL-shaped things that are absent:
 - **No static visibility analysis.** See below.
 - **No transactions.** `transaction/3` runs the function and returns its value; there is nothing to roll back.
 - **No teardown on removal.** `disconnect/1` is a no-op. A removed source keeps its idle connections until Finch closes them.
-- **Aggregation results do not currently reach the result table.** The adapter has a path that turns bucket aggregations into rows (one row per bucket) and metric aggregations into a single row, but a real `_search` response carries `hits.total` even when `"size": 0`, and the hits branch claims the response first. Treat aggregations as unsupported in 0.1.0.
+- **Aggregation results do not currently reach the result table.** The adapter has a path that turns bucket aggregations into rows (one row per bucket) and metric aggregations into a single row, but a real `_search` response carries `hits.total` even when `"size": 0`, and the hits branch claims the response first. Treat aggregations as unsupported for now.
 
 ## Visibility
 

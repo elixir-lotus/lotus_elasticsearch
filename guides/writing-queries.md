@@ -89,7 +89,7 @@ In an array, put the block after an item, its comma inside, so that dropping it 
 
 With `min_age` supplied, the second clause stays. Without it, the block vanishes and the array is still well-formed.
 
-This needs a Lotus with elixir-lotus/lotus#393. Lotus 2.0's tokenizer at first read `[[` as a block only where no single `[` is open (a rule for SQL arrays), so inside a JSON array the block was two brackets. Lotus #393 reads `[[` right after a JSON value (`}`, `]`, `"`, a digit or a letter) as a block even there. At the start of an array's items (`[ [[ {…}, ]] {…} ]`), where a nested array such as `[[1, 2], [3, 4]]` could begin, `[[` is still brackets. With a Lotus that does not have it, or to write a block that never depends on it, make the clause a member of an object, outside any array:
+Inside a JSON array, Lotus reads `[[` as a block when it comes right after a JSON value (`}`, `]`, `"`, a digit or a letter). At the start of an array's items (`[ [[ {…}, ]] {…} ]`), where a nested array such as `[[1, 2], [3, 4]]` could begin, `[[` is still brackets. To write a block there, or one that never depends on this rule, make the clause a member of an object, outside any array:
 
 ```json
 {
@@ -176,7 +176,7 @@ An empty hit list gives `{[], []}` — no columns, no rows.
 
 ### Aggregations
 
-Aggregations are **not usable in 0.1.0**. The adapter carries a conversion path — a bucket aggregation becomes one row per bucket with the bucket's keys as columns, and metric aggregations become a single row with one column per named aggregation, unwrapping `{"value": v}` — but a real `_search` response always carries `hits.total`, including when you set `"size": 0`, and the hits branch claims the response before the aggregation branch is reached. An aggregation query currently returns an empty result rather than its buckets.
+Aggregations are **not usable yet**. The adapter carries a conversion path — a bucket aggregation becomes one row per bucket with the bucket's keys as columns, and metric aggregations become a single row with one column per named aggregation, unwrapping `{"value": v}` — but a real `_search` response always carries `hits.total`, including when you set `"size": 0`, and the hits branch claims the response before the aggregation branch is reached. An aggregation query currently returns an empty result rather than its buckets.
 
 ## Read-only and stopping a search
 
