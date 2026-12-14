@@ -19,9 +19,9 @@ def deps do
 end
 ```
 
-The adapter follows Lotus v2. Until Lotus 2.0 is on Hex, `main` of this
-repository depends on Lotus `main` from GitHub, as Lotus Web does; use
-`0.2` with Lotus `~> 1.3`.
+The adapter follows Lotus v2. With [Lotus Web](https://github.com/elixir-lotus/lotus_web)
+2.0, the query editor completes a search request at every level, and the
+Stop button cancels a running search. Use `0.2` with Lotus `~> 1.3`.
 
 Requires Elixir 1.18 or later. CI runs the suite on Elixir 1.18, 1.19 and 1.20 against OpenSearch 2.18.
 

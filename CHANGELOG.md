@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The adapter runs on Lotus 2.0: it connects a cluster from a form, stops a
 running search, lists nested fields by their path and gives the editor the
-shape of a search request. Requires Lotus `~> 2.0`.
+shape of a search request, which Lotus Web 2.0 completes from. Requires
+Lotus `~> 2.0`.
 
 ### Breaking Changes
 
